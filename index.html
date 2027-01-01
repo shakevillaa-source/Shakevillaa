@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shake Villa - Digital Menu</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <title>Shake Villa - Digital Menu & Order</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #121212;
             --card-bg: #1e1e1e;
             --primary: #f5b301;
             --primary-light: #ffd54f;
+            --brand-red: #d32f2f;
             --text-main: #ffffff;
             --text-muted: #b3b3b3;
-            --accent-red: #e53935;
-            --accent-green: #43a047;
+            --accent-green: #25D366;
         }
 
         * {
@@ -27,101 +27,72 @@
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
-            padding-bottom: 50px;
+            padding-bottom: 100px;
         }
 
-        /* Header & Big Logo */
+        /* Header & Custom Logo */
         header {
-            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            background: #ffffff;
             text-align: center;
-            padding: 40px 20px 30px;
-            border-bottom: 3px solid var(--primary);
-            box-shadow: 0 4px 20px rgba(245, 179, 1, 0.15);
+            padding: 25px 15px 20px;
+            border-bottom: 4px solid var(--primary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
         }
 
-        .logo-container {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .logo-icon {
-            font-size: 48px;
-            background: var(--primary);
-            color: #000;
-            width: 85px;
-            height: 85px;
-            line-height: 85px;
-            border-radius: 50%;
-            margin-bottom: 12px;
-            box-shadow: 0 0 25px rgba(245, 179, 1, 0.5);
-        }
-
-        .brand-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
-            font-weight: 700;
-            font-style: italic;
-            color: var(--primary);
-            letter-spacing: 2px;
-            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.8);
-            line-height: 1.1;
-        }
-
-        .brand-tagline {
-            font-size: 1rem;
-            color: var(--text-main);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-top: 8px;
-            font-weight: 600;
+        .brand-logo {
+            max-width: 320px;
+            width: 88%;
+            height: auto;
+            display: block;
+            margin: 0 auto 10px;
         }
 
         .contact-bar {
-            margin-top: 15px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
+            font-size: 0.88rem;
+            color: #333;
+            font-weight: 600;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
         }
 
-        .contact-bar span {
-            color: var(--primary-light);
+        /* Delivery Banner */
+        .delivery-banner {
+            background: linear-gradient(90deg, #d32f2f, #f57c00);
+            color: #fff;
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
         /* Search Section */
         .search-container {
             max-width: 800px;
-            margin: 25px auto 15px;
+            margin: 20px auto 10px;
             padding: 0 15px;
             position: sticky;
-            top: 10px;
-            z-index: 100;
+            top: 8px;
+            z-index: 90;
         }
 
         .search-box {
             width: 100%;
-            padding: 15px 25px;
+            padding: 14px 22px;
             border-radius: 50px;
             border: 2px solid var(--primary);
             background-color: #222;
             color: #fff;
-            font-size: 1rem;
+            font-size: 0.98rem;
             outline: none;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
-            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
         }
 
         .search-box:focus {
             box-shadow: 0 0 15px rgba(245, 179, 1, 0.6);
-            background-color: #2a2a2a;
-        }
-
-        .search-box::placeholder {
-            color: #999;
         }
 
         /* Filter Tabs */
@@ -129,27 +100,25 @@
             display: flex;
             overflow-x: auto;
             gap: 10px;
-            padding: 10px 15px 20px;
+            padding: 10px 15px 15px;
             max-width: 1200px;
             margin: 0 auto;
             scrollbar-width: none;
         }
 
-        .tabs::-webkit-scrollbar {
-            display: none;
-        }
+        .tabs::-webkit-scrollbar { display: none; }
 
         .tab-btn {
             background: var(--card-bg);
             color: var(--text-main);
             border: 1px solid #333;
-            padding: 10px 20px;
+            padding: 9px 18px;
             border-radius: 30px;
             cursor: pointer;
             white-space: nowrap;
             font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.3s;
+            font-size: 0.88rem;
+            transition: all 0.2s;
         }
 
         .tab-btn.active, .tab-btn:hover {
@@ -166,142 +135,292 @@
         }
 
         .section-title {
-            font-size: 1.6rem;
+            font-size: 1.45rem;
             color: var(--primary);
-            margin: 30px 0 15px;
-            padding-bottom: 8px;
+            margin: 25px 0 12px;
+            padding-bottom: 6px;
             border-bottom: 2px solid #333;
             text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
         .menu-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
         }
 
         .item-card {
             background: var(--card-bg);
-            border-radius: 15px;
+            border-radius: 14px;
             overflow: hidden;
             border: 1px solid #2c2c2c;
             display: flex;
             flex-direction: column;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .item-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(245, 179, 1, 0.15);
-            border-color: var(--primary);
         }
 
         .item-img {
             width: 100%;
-            height: 170px;
+            height: 155px;
             object-fit: cover;
             background-color: #2a2a2a;
         }
 
         .item-info {
-            padding: 15px;
+            padding: 12px 14px;
             flex-grow: 1;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
-        .item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
         .item-name {
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 700;
             color: #fff;
             text-transform: uppercase;
+            margin-bottom: 4px;
         }
 
         .item-desc {
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .price-box {
+        .variant-list {
             display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
+            flex-direction: column;
+            gap: 6px;
             margin-top: auto;
         }
 
-        .price-tag {
-            background: rgba(245, 179, 1, 0.15);
+        .variant-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #272727;
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+
+        .variant-label {
+            font-size: 0.85rem;
+            font-weight: 600;
             color: var(--primary-light);
-            border: 1px solid var(--primary);
-            padding: 4px 10px;
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .qty-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #000;
+            border-radius: 6px;
+            padding: 2px 6px;
+            font-weight: 700;
+        }
+
+        .qty-controls button {
+            background: none;
+            border: none;
+            color: #000;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0 5px;
+        }
+
+        /* Floating Cart Bar */
+        .floating-cart {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 550px;
+            background: var(--primary);
+            color: #000;
+            padding: 14px 20px;
+            border-radius: 50px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+            cursor: pointer;
+            z-index: 150;
+        }
+
+        /* Cart Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 200;
+        }
+
+        .cart-modal {
+            background: #1c1c1c;
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+            border-top: 3px solid var(--primary);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .close-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .cart-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #2c2c2c;
+            font-size: 0.9rem;
+        }
+
+        .min-order-warning {
+            background: rgba(211, 47, 47, 0.2);
+            border: 1px solid #d32f2f;
+            color: #ff8a80;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin: 12px 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #2a2a2a;
+            color: #fff;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .loc-btn {
+            width: 100%;
+            background: #1976d2;
+            color: #fff;
+            border: none;
+            padding: 11px;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .loc-status {
+            font-size: 0.8rem;
+            color: #81c784;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .whatsapp-btn {
+            width: 100%;
+            background: var(--accent-green);
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .whatsapp-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
         }
 
         .no-results {
             text-align: center;
-            padding: 50px 20px;
+            padding: 40px 20px;
             color: var(--text-muted);
-            font-size: 1.2rem;
             display: none;
         }
 
         footer {
             text-align: center;
-            margin-top: 50px;
+            margin-top: 40px;
             padding: 20px;
             color: var(--text-muted);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             border-top: 1px solid #333;
-        }
-
-        @media (max-width: 600px) {
-            .brand-name {
-                font-size: 2.5rem;
-            }
-            .menu-grid {
-                grid-template-columns: 1fr;
-            }
-            .item-card {
-                flex-direction: row;
-                align-items: center;
-            }
-            .item-img {
-                width: 110px;
-                height: 110px;
-                flex-shrink: 0;
-            }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="logo-container">
-            <div class="logo-icon">🥤</div>
-            <h1 class="brand-name">Shake Villa</h1>
-            <p class="brand-tagline">Fresh ★ Crispy ★ Delicious</p>
-            <div class="contact-bar">
-                <div>📞 <span>980-80-80-686, 8171201999</span></div>
-                <div>📍 <span>Shop No. 5, Bilal Masjid, Muradnagar</span></div>
-            </div>
+        <!-- Apne logo image ko GitHub repo mein 'logo.png' naam se upload karein -->
+        <img src="logo.png" alt="Shake Villa Muradnagar Logo" class="brand-logo" onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='block';">
+        <div id="fallbackLogo" style="display:none; color:#d32f2f; font-size:2.4rem; font-weight:800;">SHAKE VILLA <span style="display:block; font-size:1rem; letter-spacing:3px;">— MURADNAGAR —</span></div>
+        <div class="contact-bar">
+            <div>📞 980-80-80-686, 8171201999</div>
+            <div>📍 Shop No. 5, Bilal Masjid, Muradnagar</div>
         </div>
     </header>
 
+    <div class="delivery-banner">
+        🛵 FREE DELIVERY UP TO 3 KM &nbsp;|&nbsp; MINIMUM ORDER ₹300/-
+    </div>
+
     <div class="search-container">
-        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search any Burger, Pizza, Mocktail, Shake or Coffee...">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 Search Burger, Pizza, Mocktail, Shake or Coffee...">
     </div>
 
     <div class="tabs" id="categoryTabs">
@@ -320,7 +439,57 @@
     </div>
 
     <div class="container" id="menuContainer"></div>
-    <div class="no-results" id="noResults">No items found matching your search. Try another name!</div>
+    <div class="no-results" id="noResults">No items found matching your search.</div>
+
+    <!-- Floating Cart Button -->
+    <div class="floating-cart" id="floatingCart" onclick="openCart()">
+        <span id="cartCountText">0 Items</span>
+        <span id="cartTotalText">₹0 | View Cart →</span>
+    </div>
+
+    <!-- Cart & WhatsApp Order Modal -->
+    <div class="modal-overlay" id="cartModalOverlay">
+        <div class="cart-modal">
+            <div class="modal-header">
+                <h2 style="color:var(--primary);">Your Order Cart</h2>
+                <button class="close-btn" onclick="closeCart()">×</button>
+            </div>
+
+            <div id="cartItemsList"></div>
+
+            <div style="display:flex; justify-content:space-between; font-size:1.1rem; font-weight:800; margin-top:12px; color:var(--primary-light);">
+                <span>Total Amount:</span>
+                <span id="modalTotal">₹0/-</span>
+            </div>
+            <div style="font-size:0.8rem; color:#81c784; margin-top:3px;">
+                ✔ Free Delivery up to 3 km (Min. Order ₹300)
+            </div>
+
+            <div id="minOrderWarning" class="min-order-warning" style="display:none;"></div>
+
+            <div style="margin-top:18px; border-top:1px solid #333; padding-top:15px;">
+                <div class="form-group">
+                    <label>Customer Name *</label>
+                    <input type="text" id="custName" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" id="custPhone" placeholder="Enter 10-digit mobile number" maxlength="10">
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address / Landmark</label>
+                    <textarea id="custAddress" rows="2" placeholder="House no., street, nearby landmark"></textarea>
+                </div>
+
+                <button type="button" class="loc-btn" onclick="getLocation()">📍 Send My Current Live Location</button>
+                <span id="locStatus" class="loc-status"></span>
+
+                <button type="button" class="whatsapp-btn" id="sendOrderBtn" onclick="sendWhatsAppOrder()">
+                    📲 Order on WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
 
     <footer>
         <p><strong>Quality Ingredients | Hygienic Preparation | Great Taste</strong></p>
@@ -328,6 +497,9 @@
     </footer>
 
     <script>
+        const WHATSAPP_NUMBER = "919808080686"; // Shake Villa WhatsApp Number
+        const MIN_ORDER_AMOUNT = 300;
+
         const imgUrls = {
             burger: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80",
             sandwich: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&q=80",
@@ -345,156 +517,173 @@
 
         const menuData = [
             // CRISPY BURGERS
-            { cat: "Crispy Burgers", name: "CRISPY BURGER", prices: ["₹80/-"], img: imgUrls.burger },
-            { cat: "Crispy Burgers", name: "CRISPY CHEESE BURGER", prices: ["₹90/-"], img: imgUrls.burger },
-            { cat: "Crispy Burgers", name: "CRISPY DOUBLE CHICKEN BURGER", prices: ["₹130/-"], img: imgUrls.burger },
-            { cat: "Crispy Burgers", name: "CRISPY DOUBLE CHEESE BURGER", prices: ["₹150/-"], img: imgUrls.burger },
+            { cat: "Crispy Burgers", name: "CRISPY BURGER", variants: [{ label: "Regular", price: 80 }], img: imgUrls.burger },
+            { cat: "Crispy Burgers", name: "CRISPY CHEESE BURGER", variants: [{ label: "Regular", price: 90 }], img: imgUrls.burger },
+            { cat: "Crispy Burgers", name: "CRISPY DOUBLE CHICKEN BURGER", variants: [{ label: "Regular", price: 130 }], img: imgUrls.burger },
+            { cat: "Crispy Burgers", name: "CRISPY DOUBLE CHEESE BURGER", variants: [{ label: "Regular", price: 150 }], img: imgUrls.burger },
 
             // CRISPY SANDWICHES / WRAPS
-            { cat: "Crispy Sandwiches / Wraps", name: "CRISPY SANDWICH", prices: ["Half ₹80/-", "Full ₹150/-"], img: imgUrls.sandwich },
-            { cat: "Crispy Sandwiches / Wraps", name: "CRISPY CHEESE SANDWICH", prices: ["Half ₹90/-", "Full ₹170/-"], img: imgUrls.sandwich },
-            { cat: "Crispy Sandwiches / Wraps", name: "CRISPY WRAP", prices: ["₹90/-"], img: imgUrls.wrap },
-            { cat: "Crispy Sandwiches / Wraps", name: "CRISPY CHEESE WRAP", prices: ["₹100/-"], img: imgUrls.wrap },
+            { cat: "Crispy Sandwiches / Wraps", name: "CRISPY SANDWICH", variants: [{ label: "Half", price: 80 }, { label: "Full", price: 150 }], img: imgUrls.sandwich },
+            { cat: "Crispy Sandwiches / Wraps", name: "CRISPY CHEESE SANDWICH", variants: [{ label: "Half", price: 90 }, { label: "Full", price: 170 }], img: imgUrls.sandwich },
+            { cat: "Crispy Sandwiches / Wraps", name: "CRISPY WRAP", variants: [{ label: "Half", price: 90 }], img: imgUrls.wrap },
+            { cat: "Crispy Sandwiches / Wraps", name: "CRISPY CHEESE WRAP", variants: [{ label: "Half", price: 100 }], img: imgUrls.wrap },
 
             // ADD-ON
-            { cat: "Add-On", name: "MAYONNAISE DIP", prices: ["₹10/-"], img: imgUrls.dip },
-            { cat: "Add-On", name: "TANDOORI DIP", prices: ["₹10/-"], img: imgUrls.dip },
+            { cat: "Add-On", name: "MAYONNAISE DIP", variants: [{ label: "Dip", price: 10 }], img: imgUrls.dip },
+            { cat: "Add-On", name: "TANDOORI DIP", variants: [{ label: "Dip", price: 10 }], img: imgUrls.dip },
 
             // POPCORN CHICKEN
-            { cat: "Popcorn Chicken", name: "CHICKEN POPCORN", prices: ["Half ₹80/-", "Full ₹150/-"], img: imgUrls.popcorn },
-            { cat: "Popcorn Chicken", name: "CHICKEN PERI PERI POPCORN", prices: ["Half ₹90/-", "Full ₹170/-"], img: imgUrls.popcorn },
-            { cat: "Popcorn Chicken", name: "CRICKEN CHIZZA", prices: ["Half ₹160/-", "Full ₹300/-"], img: imgUrls.popcorn },
-            { cat: "Popcorn Chicken", name: "CHICKEN BONELESS", prices: ["Half ₹60/-", "Full ₹120/-"], img: imgUrls.popcorn },
+            { cat: "Popcorn Chicken", name: "CHICKEN POPCORN", variants: [{ label: "Half", price: 80 }, { label: "Full", price: 150 }], img: imgUrls.popcorn },
+            { cat: "Popcorn Chicken", name: "CHICKEN PERI PERI POPCORN", variants: [{ label: "Half", price: 90 }, { label: "Full", price: 170 }], img: imgUrls.popcorn },
+            { cat: "Popcorn Chicken", name: "CRICKEN CHIZZA", variants: [{ label: "Half", price: 160 }, { label: "Full", price: 300 }], img: imgUrls.popcorn },
+            { cat: "Popcorn Chicken", name: "CHICKEN BONELESS", variants: [{ label: "Half", price: 60 }, { label: "Full", price: 120 }], img: imgUrls.popcorn },
 
             // VEGETARIAN SPL.
-            { cat: "Vegetarian Spl.", name: "AALO TIKKI BURGER", prices: ["₹50/-"], img: imgUrls.burger },
-            { cat: "Vegetarian Spl.", name: "AALO TIKKI CHEESE BURGER", prices: ["₹60/-"], img: imgUrls.burger },
-            { cat: "Vegetarian Spl.", name: "PANEER BURGER", prices: ["₹70/-"], img: imgUrls.burger },
-            { cat: "Vegetarian Spl.", name: "PANEER CHEESE BURGER", prices: ["₹80/-"], img: imgUrls.burger },
-            { cat: "Vegetarian Spl.", name: "VEG CHEESE SANDWICH", prices: ["₹90/-"], img: imgUrls.sandwich },
-            { cat: "Vegetarian Spl.", name: "VEG PANEER CHEESE SANDWICH", prices: ["₹90/-"], img: imgUrls.sandwich },
-            { cat: "Vegetarian Spl.", name: "PANEER ROLL", prices: ["₹70/-"], img: imgUrls.wrap },
-            { cat: "Vegetarian Spl.", name: "PANEER CHEESE ROLL", prices: ["₹90/-"], img: imgUrls.wrap },
-            { cat: "Vegetarian Spl.", name: "FRENCH FRIES", prices: ["₹60/-"], img: imgUrls.fries },
-            { cat: "Vegetarian Spl.", name: "PERI PERI FRENCH FRIES", prices: ["₹70/-"], img: imgUrls.fries },
+            { cat: "Vegetarian Spl.", name: "AALO TIKKI BURGER", variants: [{ label: "Regular", price: 50 }], img: imgUrls.burger },
+            { cat: "Vegetarian Spl.", name: "AALO TIKKI CHEESE BURGER", variants: [{ label: "Regular", price: 60 }], img: imgUrls.burger },
+            { cat: "Vegetarian Spl.", name: "PANEER BURGER", variants: [{ label: "Regular", price: 70 }], img: imgUrls.burger },
+            { cat: "Vegetarian Spl.", name: "PANEER CHEESE BURGER", variants: [{ label: "Regular", price: 80 }], img: imgUrls.burger },
+            { cat: "Vegetarian Spl.", name: "VEG CHEESE SANDWICH", variants: [{ label: "Regular", price: 90 }], img: imgUrls.sandwich },
+            { cat: "Vegetarian Spl.", name: "VEG PANEER CHEESE SANDWICH", variants: [{ label: "Regular", price: 90 }], img: imgUrls.sandwich },
+            { cat: "Vegetarian Spl.", name: "PANEER ROLL", variants: [{ label: "Regular", price: 70 }], img: imgUrls.wrap },
+            { cat: "Vegetarian Spl.", name: "PANEER CHEESE ROLL", variants: [{ label: "Regular", price: 90 }], img: imgUrls.wrap },
+            { cat: "Vegetarian Spl.", name: "FRENCH FRIES", variants: [{ label: "Regular", price: 60 }], img: imgUrls.fries },
+            { cat: "Vegetarian Spl.", name: "PERI PERI FRENCH FRIES", variants: [{ label: "Regular", price: 70 }], img: imgUrls.fries },
 
             // PIZZAS
-            { cat: "Pizzas", name: "VEGETARIAN BITE PIZZA", desc: "Onion, Capsicum, Tomato With Cheese", prices: ["S ₹80/-", "M ₹130/-"], img: imgUrls.pizza },
-            { cat: "Pizzas", name: "CHEESE & CORN", desc: "Mozzarella Cheese With Sweets Corn", prices: ["S ₹120/-", "M ₹200/-"], img: imgUrls.pizza },
-            { cat: "Pizzas", name: "PANEER PIZZA", desc: "Onion, Capsicum, Tomato", prices: ["S ₹120/-", "M ₹210/-"], img: imgUrls.pizza },
-            { cat: "Pizzas", name: "FARMER PARADISE PIZZA", desc: "Black Olives, Jalapinos, Onion, Capsicum, Tomato, Paneer With Cheese", prices: ["S ₹150/-", "M ₹220/-"], img: imgUrls.pizza },
-            { cat: "Pizzas", name: "KING CORN PIZZA SPL.", desc: "Makahia Paneer, Onion, Capsicum, Red Paprika With Cheese", prices: ["S ₹200/-", "M ₹290/-"], img: imgUrls.pizza },
+            { cat: "Pizzas", name: "VEGETARIAN BITE PIZZA", desc: "Onion, Capsicum, Tomato With Cheese", variants: [{ label: "S", price: 80 }, { label: "M", price: 130 }], img: imgUrls.pizza },
+            { cat: "Pizzas", name: "CHEESE & CORN", desc: "Mozzarella Cheese With Sweets Corn", variants: [{ label: "S", price: 120 }, { label: "M", price: 200 }], img: imgUrls.pizza },
+            { cat: "Pizzas", name: "PANEER PIZZA", desc: "Onion, Capsicum, Tomato", variants: [{ label: "S", price: 120 }, { label: "M", price: 210 }], img: imgUrls.pizza },
+            { cat: "Pizzas", name: "FARMER PARADISE PIZZA", desc: "Black Olives, Jalapinos, Onion, Capsicum, Tomato, Paneer With Cheese", variants: [{ label: "S", price: 150 }, { label: "M", price: 220 }], img: imgUrls.pizza },
+            { cat: "Pizzas", name: "KING CORN PIZZA SPL.", desc: "Makahia Paneer, Onion, Capsicum, Red Paprika With Cheese", variants: [{ label: "S", price: 200 }, { label: "M", price: 290 }], img: imgUrls.pizza },
 
             // CHICKEN PIZZA
-            { cat: "Chicken Pizza", name: "CHICKEN PIZZA", prices: ["S ₹150/-", "M ₹200/-"], img: imgUrls.chickenPizza },
-            { cat: "Chicken Pizza", name: "CHICKEN CORN PIZZA", prices: ["S ₹170/-", "M ₹230/-"], img: imgUrls.chickenPizza },
-            { cat: "Chicken Pizza", name: "CHICKEN PANEER PIZZA", prices: ["S ₹190/-", "M ₹250/-"], img: imgUrls.chickenPizza },
-            { cat: "Chicken Pizza", name: "CHICKEN FARMER PARADISE", desc: "Chicken, Onion, Capsicum, Jalapinos, Tomato With Cheese", prices: ["S ₹210/-", "M ₹270/-"], img: imgUrls.chickenPizza },
-            { cat: "Chicken Pizza", name: "CHICKEN KING CORN SPL.", desc: "Chicken, Makhai, Onion, Capsicum, Red Paprika With Cheese", prices: ["S ₹250/-", "M ₹310/-"], img: imgUrls.chickenPizza },
+            { cat: "Chicken Pizza", name: "CHICKEN PIZZA", variants: [{ label: "S", price: 150 }, { label: "M", price: 200 }], img: imgUrls.chickenPizza },
+            { cat: "Chicken Pizza", name: "CHICKEN CORN PIZZA", variants: [{ label: "S", price: 170 }, { label: "M", price: 230 }], img: imgUrls.chickenPizza },
+            { cat: "Chicken Pizza", name: "CHICKEN PANEER PIZZA", variants: [{ label: "S", price: 190 }, { label: "M", price: 250 }], img: imgUrls.chickenPizza },
+            { cat: "Chicken Pizza", name: "CHICKEN FARMER PARADISE", desc: "Chicken, Onion, Capsicum, Jalapinos, Tomato With Cheese", variants: [{ label: "S", price: 210 }, { label: "M", price: 270 }], img: imgUrls.chickenPizza },
+            { cat: "Chicken Pizza", name: "CHICKEN KING CORN SPL.", desc: "Chicken, Makhai, Onion, Capsicum, Red Paprika With Cheese", variants: [{ label: "S", price: 250 }, { label: "M", price: 310 }], img: imgUrls.chickenPizza },
 
             // COMBO OFFERS
-            { cat: "Combo Offers", name: "VEG. COMBO OFFER", desc: "Aalo Tikki Burger + French Fries + Mocktail", prices: ["₹149/-"], img: imgUrls.combo },
-            { cat: "Combo Offers", name: "CHICKEN COMBO", desc: "Chicken Crispy Burger + Chicken Popcorn + Mocktail", prices: ["₹199/-"], img: imgUrls.combo },
+            { cat: "Combo Offers", name: "VEG. COMBO OFFER", desc: "Aalo Tikki Burger + French Fries + Mocktail", variants: [{ label: "Combo", price: 149 }], img: imgUrls.combo },
+            { cat: "Combo Offers", name: "CHICKEN COMBO", desc: "Chicken Crispy Burger + Chicken Popcorn + Mocktail", variants: [{ label: "Combo", price: 199 }], img: imgUrls.combo },
 
-            // MOCKTAILS (Column 1 - 70/90)
-            { cat: "Mocktail", name: "OCEAN BLUE", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "MOJITO MINT", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "GREEN APPLE", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "BLUEBERRY", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "PAAN MOJITO", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "PASSION FRUIT", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "KIWI MOJITO", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "CRANBERRY", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "WATERMELON", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "GREEN MINT", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "BLACK CURRANT", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "KALA KATTA", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "GRENDANIDE", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "PINE COLADA", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "SPICY LEMONADE", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "SPICY MANGO", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "CHILLI GUAVA", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "CUCUMBER MASALA", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.mocktail },
+            // MOCKTAILS (70/90)
+            ...["OCEAN BLUE","MOJITO MINT","GREEN APPLE","BLUEBERRY","PAAN MOJITO","PASSION FRUIT","KIWI MOJITO","CRANBERRY","WATERMELON","GREEN MINT","BLACK CURRANT","KALA KATTA","GRENDANIDE","PINE COLADA","SPICY LEMONADE","SPICY MANGO","CHILLI GUAVA","CUCUMBER MASALA"].map(name => ({
+                cat: "Mocktail", name, variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: imgUrls.mocktail
+            })),
 
-            // MOCKTAILS (Column 2 - 90/110)
-            { cat: "Mocktail", name: "DOUBLE APPLE", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "WATER+MELON", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "MOJITO MINT (PREMIUM)", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "LEMON ICE TEA", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "BLUE CURACAO", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "MASALA LEMONADE", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "BLUE KHATTA", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "MIRCHI GUAVA", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "AAM PANNA", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "TANGO MONGO", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "YUZU MOSMI", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "IMLI BUTA", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "TROPICAL TRIO", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "KHANA HAZAM", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "KHIRA", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "RED LADY", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
-            { cat: "Mocktail", name: "MONIN MOJITO", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.mocktail },
+            // MOCKTAILS (90/110)
+            ...["DOUBLE APPLE","WATER+MELON","MOJITO MINT (PREMIUM)","LEMON ICE TEA","BLUE CURACAO","MASALA LEMONADE","BLUE KHATTA","MIRCHI GUAVA","AAM PANNA","TANGO MONGO","YUZU MOSMI","IMLI BUTA","TROPICAL TRIO","KHANA HAZAM","KHIRA","RED LADY","MONIN MOJITO"].map(name => ({
+                cat: "Mocktail", name, variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: imgUrls.mocktail
+            })),
 
             // COFFEE
-            { cat: "Coffee", name: "COLD COFFEE", prices: ["₹70/-", "₹90/-"], img: imgUrls.coffee },
-            { cat: "Coffee", name: "CARAMEL COFFEE", prices: ["₹90/-", "₹110/-"], img: imgUrls.coffee },
-            { cat: "Coffee", name: "HAZELNUT", prices: ["₹90/-", "₹110/-"], img: imgUrls.coffee },
-            { cat: "Coffee", name: "BROWNIE", prices: ["₹120/-", "₹140/-"], img: imgUrls.coffee },
+            { cat: "Coffee", name: "COLD COFFEE", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: imgUrls.coffee },
+            { cat: "Coffee", name: "CARAMEL COFFEE", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: imgUrls.coffee },
+            { cat: "Coffee", name: "HAZELNUT", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: imgUrls.coffee },
+            { cat: "Coffee", name: "BROWNIE", variants: [{ label: "S", price: 120 }, { label: "L", price: 140 }], img: imgUrls.coffee },
 
-            // THICK SHAKE (Column 1 - 70/90)
-            { cat: "Thick Shake", name: "BUTTER SCOTCH", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "BLUEBERRY", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "STRAWBERRY", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "VANILLA", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "LITCHI", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "MANGO", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "KIWI", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "GREEN APPLE", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "BLACK CURRANT", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "BANANA", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "MIXED FRUIT", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "GUAVA", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "PINEAPPLE", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "CUSTARD", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "CHOCO CHIPS", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "KITKAT", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "CHOCOLATE", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
+            // THICK SHAKE (70/90)
+            ...["BUTTER SCOTCH","BLUEBERRY","STRAWBERRY","VANILLA","LITCHI","MANGO","KIWI","GREEN APPLE","BLACK CURRANT","BANANA","MIXED FRUIT","GUAVA","PINEAPPLE","CUSTARD","CHOCO CHIPS","KITKAT","CHOCOLATE","PISTA","BADAM","KASER BADAM","KESAR SYRUP","RASMALAI","DUBBLE CHOCOLATE"].map(name => ({
+                cat: "Thick Shake", name, variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: imgUrls.shake
+            })),
 
-            // THICK SHAKE (Bottom Section - 70/90)
-            { cat: "Thick Shake", name: "PISTA", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "BADAM", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "KASER BADAM", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "KESAR SYRUP", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "RASMALAI", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "DUBBLE CHOCOLATE", prices: ["S ₹70/-", "L ₹90/-"], img: imgUrls.shake },
+            // THICK SHAKE (90/110)
+            ...["DASHERI AAM","CRUSH BLUEBERRY","CARAMEL SALTED","ENGLISH TOFFEE","BELGIAN DARK CHOCOLATE","TROPICAL TRIO","STRAWBERRY SWIRL","ROSE FALUDA DRIZZLE","MASALA BADAM"].map(name => ({
+                cat: "Thick Shake", name, variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: imgUrls.shake
+            })),
 
-            // THICK SHAKE (Column 2)
-            { cat: "Thick Shake", name: "DASHERI AAM", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "CRUSH BLUEBERRY", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "CARAMEL SALTED", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "ENGLISH TOFFEE", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "BELGIAN DARK CHOCOLATE", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "TROPICAL TRIO", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "STRAWBERRY SWIRL", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "ROSE FALUDA DRIZZLE", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "MASALA BADAM", prices: ["S ₹90/-", "L ₹110/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "DRY CHOCO BROWNIE", prices: ["S ₹100/-", "L ₹120/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "PEANUT NUTELLA BROWNIE", prices: ["S ₹100/-", "L ₹120/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "REDVELVET CHEESE", prices: ["S ₹140/-", "L ₹120/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "KITKAT BROWNIE", prices: ["S ₹140/-", "L ₹120/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "OREO BROWNIE", prices: ["S ₹140/-", "L ₹120/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "CHOCOLATE BROWNIE", prices: ["S ₹140/-", "L ₹120/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "MUNG FALI BROWNIE", prices: ["S ₹140/-", "L ₹120/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "COOKIE CARAMEL BROWNIE", prices: ["S ₹150/-", "L ₹170/-"], img: imgUrls.shake },
-            { cat: "Thick Shake", name: "SHAKEVILLA PREMIUM", prices: ["S ₹160/-", "L ₹180/-"], img: imgUrls.shake }
+            // THICK SHAKE (Premium)
+            { cat: "Thick Shake", name: "DRY CHOCO BROWNIE", variants: [{ label: "S", price: 100 }, { label: "L", price: 120 }], img: imgUrls.shake },
+            { cat: "Thick Shake", name: "PEANUT NUTELLA BROWNIE", variants: [{ label: "S", price: 100 }, { label: "L", price: 120 }], img: imgUrls.shake },
+            { cat: "Thick Shake", name: "REDVELVET CHEESE", variants: [{ label: "S", price: 140 }, { label: "L", price: 120 }], img: imgUrls.shake },
+            { cat: "Thick Shake", name: "KITKAT BROWNIE", variants: [{ label: "S", price: 140 }, { label: "L", price: 120 }], img: imgUrls.shake },
+            { cat: "Thick Shake", name: "OREO BROWNIE", variants: [{ label: "S", price: 140 }, { label: "L", price: 120 }], img: imgUrls.shake },
+            { cat: "Thick Shake", name: "CHOCOLATE BROWNIE", variants: [{ label: "S", price: 140 }, { label: "L", price: 120 }], img: imgUrls.shake },
+            { cat: "Thick Shake", name: "MUNG FALI BROWNIE", variants: [{ label: "S", price: 140 }, { label: "L", price: 120 }], img: imgUrls.shake },
+            { cat: "Thick Shake", name: "COOKIE CARAMEL BROWNIE", variants: [{ label: "S", price: 150 }, { label: "L", price: 170 }], img: imgUrls.shake },
+            { cat: "Thick Shake", name: "SHAKEVILLA PREMIUM", variants: [{ label: "S", price: 160 }, { label: "L", price: 180 }], img: imgUrls.shake }
         ];
+
+        let cart = {};
+        let currentCategory = "all";
+        let liveLocationLink = "";
 
         const menuContainer = document.getElementById("menuContainer");
         const searchInput = document.getElementById("searchInput");
         const noResults = document.getElementById("noResults");
         const tabBtns = document.querySelectorAll(".tab-btn");
 
-        let currentCategory = "all";
+        function updateCartQty(key, name, label, price, change) {
+            if (!cart[key]) {
+                cart[key] = { name, label, price, qty: 0 };
+            }
+            cart[key].qty += change;
+            if (cart[key].qty <= 0) {
+                delete cart[key];
+            }
+            renderMenu();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            let totalQty = 0;
+            let totalAmount = 0;
+            for (const key in cart) {
+                totalQty += cart[key].qty;
+                totalAmount += cart[key].qty * cart[key].price;
+            }
+
+            const floatingCart = document.getElementById("floatingCart");
+            if (totalQty > 0) {
+                floatingCart.style.display = "flex";
+                document.getElementById("cartCountText").textContent = `${totalQty} Item${totalQty > 1 ? 's' : ''}`;
+                document.getElementById("cartTotalText").textContent = `₹${totalAmount} | View Cart →`;
+            } else {
+                floatingCart.style.display = "none";
+            }
+
+            const cartItemsList = document.getElementById("cartItemsList");
+            cartItemsList.innerHTML = "";
+            if (totalQty === 0) {
+                cartItemsList.innerHTML = `<p style="color:#999; text-align:center; padding:15px;">Your cart is empty.</p>`;
+            } else {
+                for (const key in cart) {
+                    const item = cart[key];
+                    const row = document.createElement("div");
+                    row.className = "cart-item-row";
+                    row.innerHTML = `
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small style="color:#bbb;">${item.label} × ₹${item.price}</small>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <div class="qty-controls">
+                                <button onclick="updateCartQty('${key}', '${item.name.replace(/'/g, "\\'")}', '${item.label}', ${item.price}, -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button onclick="updateCartQty('${key}', '${item.name.replace(/'/g, "\\'")}', '${item.label}', ${item.price}, 1)">+</button>
+                            </div>
+                            <span style="min-width:55px; text-align:right; font-weight:700;">₹${item.qty * item.price}</span>
+                        </div>
+                    `;
+                    cartItemsList.appendChild(row);
+                }
+            }
+
+            document.getElementById("modalTotal").textContent = `₹${totalAmount}/-`;
+            const warning = document.getElementById("minOrderWarning");
+            const sendBtn = document.getElementById("sendOrderBtn");
+
+            if (totalAmount < MIN_ORDER_AMOUNT) {
+                warning.style.display = "block";
+                warning.textContent = `⚠️ Minimum order is ₹${MIN_ORDER_AMOUNT}. Add ₹${MIN_ORDER_AMOUNT - totalAmount} more to place your order.`;
+                sendBtn.disabled = true;
+            } else {
+                warning.style.display = "none";
+                sendBtn.disabled = false;
+            }
+        }
 
         function renderMenu() {
             const query = searchInput.value.toLowerCase().trim();
@@ -514,7 +703,6 @@
             }
             noResults.style.display = "none";
 
-            // Group by category
             const grouped = {};
             filtered.forEach(item => {
                 if (!grouped[item.cat]) grouped[item.cat] = [];
@@ -533,22 +721,36 @@
                 grouped[cat].forEach(item => {
                     const card = document.createElement("div");
                     card.className = "item-card";
-
-                    const pricesHtml = item.prices.map(p => `<span class="price-tag">${p}</span>`).join("");
                     const descHtml = item.desc ? `<p class="item-desc">${item.desc}</p>` : "";
+
+                    let variantsHtml = item.variants.map(v => {
+                        const key = `${item.cat}_${item.name}_${v.label}`.replace(/[^a-zA-Z0-9_]/g, "");
+                        const inCart = cart[key]?.qty || 0;
+                        const safeName = item.name.replace(/'/g, "\\'");
+                        const btnHtml = inCart > 0
+                            ? `<div class="qty-controls">
+                                <button onclick="updateCartQty('${key}', '${safeName}', '${v.label}', ${v.price}, -1)">-</button>
+                                <span>${inCart}</span>
+                                <button onclick="updateCartQty('${key}', '${safeName}', '${v.label}', ${v.price}, 1)">+</button>
+                               </div>`
+                            : `<button class="add-btn" onclick="updateCartQty('${key}', '${safeName}', '${v.label}', ${v.price}, 1)">+ Add</button>`;
+
+                        return `
+                            <div class="variant-row">
+                                <span class="variant-label">${v.label} — ₹${v.price}/-</span>
+                                ${btnHtml}
+                            </div>
+                        `;
+                    }).join("");
 
                     card.innerHTML = `
                         <img src="${item.img}" alt="${item.name}" class="item-img" loading="lazy">
                         <div class="item-info">
                             <div>
-                                <div class="item-header">
-                                    <span class="item-name">${item.name}</span>
-                                </div>
+                                <div class="item-name">${item.name}</div>
                                 ${descHtml}
                             </div>
-                            <div class="price-box">
-                                ${pricesHtml}
-                            </div>
+                            <div class="variant-list">${variantsHtml}</div>
                         </div>
                     `;
                     grid.appendChild(card);
@@ -556,6 +758,82 @@
 
                 menuContainer.appendChild(grid);
             }
+        }
+
+        function openCart() {
+            updateCartUI();
+            document.getElementById("cartModalOverlay").style.display = "flex";
+        }
+
+        function closeCart() {
+            document.getElementById("cartModalOverlay").style.display = "none";
+        }
+
+        function getLocation() {
+            const locStatus = document.getElementById("locStatus");
+            if (!navigator.geolocation) {
+                locStatus.textContent = "❌ Your browser does not support location sharing.";
+                locStatus.style.color = "#ff8a80";
+                return;
+            }
+            locStatus.textContent = "⏳ Fetching your current location...";
+            locStatus.style.color = "#ffd54f";
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    liveLocationLink = `https://maps.google.com/?q=${lat},${lng}`;
+                    locStatus.textContent = "✅ Live location attached! It will be sent on WhatsApp.";
+                    locStatus.style.color = "#81c784";
+                },
+                () => {
+                    locStatus.textContent = "❌ Could not get location. Please allow GPS permission or type your address above.";
+                    locStatus.style.color = "#ff8a80";
+                }
+            );
+        }
+
+        function sendWhatsAppOrder() {
+            const name = document.getElementById("custName").value.trim();
+            const phone = document.getElementById("custPhone").value.trim();
+            const address = document.getElementById("custAddress").value.trim();
+
+            if (!name) {
+                alert("Please enter your Name.");
+                return;
+            }
+            if (!/^\d{10}$/.test(phone)) {
+                alert("Please enter a valid 10-digit Mobile Number.");
+                return;
+            }
+
+            let totalAmount = 0;
+            let itemsText = "";
+            for (const key in cart) {
+                const item = cart[key];
+                const sub = item.qty * item.price;
+                totalAmount += sub;
+                itemsText += `• ${item.name} (${item.label}) × ${item.qty} = ₹${sub}\n`;
+            }
+
+            if (totalAmount < MIN_ORDER_AMOUNT) {
+                alert(`Minimum order is ₹${MIN_ORDER_AMOUNT}.`);
+                return;
+            }
+
+            let msg = `*🛒 NEW ORDER - SHAKE VILLA*\n`;
+            msg += `------------------------\n`;
+            msg += `*Items:*\n${itemsText}`;
+            msg += `------------------------\n`;
+            msg += `*Total Amount:* ₹${totalAmount}/-\n`;
+            msg += `*Delivery:* Free up to 3 km\n\n`;
+            msg += `*Customer Name:* ${name}\n`;
+            msg += `*Mobile No:* ${phone}\n`;
+            if (address) msg += `*Address:* ${address}\n`;
+            if (liveLocationLink) msg += `*Live Location:* ${liveLocationLink}\n`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, "_blank");
         }
 
         searchInput.addEventListener("input", renderMenu);
@@ -569,7 +847,6 @@
             });
         });
 
-        // Initial render
         renderMenu();
     </script>
 </body>
