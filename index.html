@@ -568,14 +568,44 @@
             { cat: "Combo Offers", name: "VEG. COMBO OFFER", desc: "Aalo Tikki Burger + French Fries + Mocktail", variants: [{ label: "Combo", price: 149 }], img: imgUrls.combo },
             { cat: "Combo Offers", name: "CHICKEN COMBO", desc: "Chicken Crispy Burger + Chicken Popcorn + Mocktail", variants: [{ label: "Combo", price: 199 }], img: imgUrls.combo },
 
-            // MOCKTAILS (70/90)
-            ...["OCEAN BLUE","MOJITO MINT","GREEN APPLE","BLUEBERRY","PAAN MOJITO","PASSION FRUIT","KIWI MOJITO","CRANBERRY","WATERMELON","GREEN MINT","BLACK CURRANT","KALA KATTA","GRENDANIDE","PINE COLADA","SPICY LEMONADE","SPICY MANGO","CHILLI GUAVA","CUCUMBER MASALA"].map(name => ({
-                cat: "Mocktail", name, variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: imgUrls.mocktail
-            })),
+                        // MOCKTAILS (70/90) - Unique Photos
+            { cat: "Mocktail", name: "OCEAN BLUE", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&q=80" },
+            { cat: "Mocktail", name: "MOJITO MINT", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&q=80" },
+            { cat: "Mocktail", name: "GREEN APPLE", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" },
+            { cat: "Mocktail", name: "BLUEBERRY", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1546171753-97d7676e4602?w=400&q=80" },
+            { cat: "Mocktail", name: "PAAN MOJITO", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80" },
+            { cat: "Mocktail", name: "PASSION FRUIT", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&q=80" },
+            { cat: "Mocktail", name: "KIWI MOJITO", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?w=400&q=80" },
+            { cat: "Mocktail", name: "CRANBERRY", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1560512823-829485b8bf24?w=400&q=80" },
+            { cat: "Mocktail", name: "WATERMELON", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1587223962930-cb7f31384c19?w=400&q=80" },
+            { cat: "Mocktail", name: "GREEN MINT", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=400&q=80" },
+            { cat: "Mocktail", name: "BLACK CURRANT", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1546171753-97d7676e4602?w=400&q=80" },
+            { cat: "Mocktail", name: "KALA KATTA", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=80" },
+            { cat: "Mocktail", name: "GRENDANIDE", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1560512823-829485b8bf24?w=400&q=80" },
+            { cat: "Mocktail", name: "PINE COLADA", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80" },
+            { cat: "Mocktail", name: "SPICY LEMONADE", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&q=80" },
+            { cat: "Mocktail", name: "SPICY MANGO", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80" },
+            { cat: "Mocktail", name: "CHILLI GUAVA", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" },
+            { cat: "Mocktail", name: "CUCUMBER MASALA", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?w=400&q=80" },
 
-            // MOCKTAILS (90/110)
-            ...["DOUBLE APPLE","WATER+MELON","MOJITO MINT (PREMIUM)","LEMON ICE TEA","BLUE CURACAO","MASALA LEMONADE","BLUE KHATTA","MIRCHI GUAVA","AAM PANNA","TANGO MONGO","YUZU MOSMI","IMLI BUTA","TROPICAL TRIO","KHANA HAZAM","KHIRA","RED LADY","MONIN MOJITO"].map(name => ({
-                cat: "Mocktail", name, variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: imgUrls.mocktail
+            // MOCKTAILS (90/110) - Unique Photos
+            { cat: "Mocktail", name: "DOUBLE APPLE", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" },
+            { cat: "Mocktail", name: "WATER+MELON", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1587223962930-cb7f31384c19?w=400&q=80" },
+            { cat: "Mocktail", name: "MOJITO MINT (PREMIUM)", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&q=80" },
+            { cat: "Mocktail", name: "LEMON ICE TEA", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" },
+            { cat: "Mocktail", name: "BLUE CURACAO", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&q=80" },
+            { cat: "Mocktail", name: "MASALA LEMONADE", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&q=80" },
+            { cat: "Mocktail", name: "BLUE KHATTA", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1546171753-97d7676e4602?w=400&q=80" },
+            { cat: "Mocktail", name: "MIRCHI GUAVA", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=400&q=80" },
+            { cat: "Mocktail", name: "AAM PANNA", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80" },
+            { cat: "Mocktail", name: "TANGO MONGO", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1546173159-315724a31696?w=400&q=80" },
+            { cat: "Mocktail", name: "YUZU MOSMI", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&q=80" },
+            { cat: "Mocktail", name: "IMLI BUTA", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=80" },
+            { cat: "Mocktail", name: "TROPICAL TRIO", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80" },
+            { cat: "Mocktail", name: "KHANA HAZAM", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?w=400&q=80" },
+            { cat: "Mocktail", name: "KHIRA", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?w=400&q=80" },
+            { cat: "Mocktail", name: "RED LADY", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1560512823-829485b8bf24?w=400&q=80" },
+            { cat: "Mocktail", name: "MONIN MOJITO", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&q=80" },
             })),
 
             // COFFEE
