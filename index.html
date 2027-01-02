@@ -30,7 +30,6 @@
             padding-bottom: 100px;
         }
 
-        /* Header & Custom Logo */
         header {
             background: #ffffff;
             text-align: center;
@@ -48,16 +47,16 @@
         }
 
         .contact-bar {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: #333;
             font-weight: 600;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 12px;
+            gap: 24px;
+            margin-top: 15px;
         }
 
-        /* Delivery Banner */
         .delivery-banner {
             background: linear-gradient(90deg, #d32f2f, #f57c00);
             color: #fff;
@@ -69,7 +68,6 @@
             box-shadow: 0 2px 10px rgba(0,0,0,0.3);
         }
 
-        /* Search Section */
         .search-container {
             max-width: 800px;
             margin: 20px auto 10px;
@@ -95,7 +93,6 @@
             box-shadow: 0 0 15px rgba(245, 179, 1, 0.6);
         }
 
-        /* Filter Tabs */
         .tabs {
             display: flex;
             overflow-x: auto;
@@ -127,7 +124,6 @@
             border-color: var(--primary);
         }
 
-        /* Menu Grid */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -241,7 +237,6 @@
             padding: 0 5px;
         }
 
-        /* Floating Cart Bar */
         .floating-cart {
             position: fixed;
             bottom: 15px;
@@ -262,7 +257,6 @@
             z-index: 150;
         }
 
-        /* Cart Modal */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -406,11 +400,10 @@
 <body>
 
     <header>
-        <!-- Apne logo image ko GitHub repo mein 'logo.png' naam se upload karein -->
         <img src="logo.png.jpg" alt="Shake Villa Muradnagar Logo" class="brand-logo" onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='block';">
         <div id="fallbackLogo" style="display:none; color:#d32f2f; font-size:2.4rem; font-weight:800;">SHAKE VILLA <span style="display:block; font-size:1rem; letter-spacing:3px;">— MURADNAGAR —</span></div>
         <div class="contact-bar">
-         <div>📞 980-80-80-686 &nbsp;&nbsp; | &nbsp;&nbsp; 8171201999</div>
+            <div>📞 980-80-80-686 &nbsp;&nbsp;|&nbsp;&nbsp; 8171201999</div>
             <div>📍 Shop No. 5, Bilal Masjid, Muradnagar</div>
         </div>
     </header>
@@ -441,13 +434,11 @@
     <div class="container" id="menuContainer"></div>
     <div class="no-results" id="noResults">No items found matching your search.</div>
 
-    <!-- Floating Cart Button -->
     <div class="floating-cart" id="floatingCart" onclick="openCart()">
         <span id="cartCountText">0 Items</span>
         <span id="cartTotalText">₹0 | View Cart →</span>
     </div>
 
-    <!-- Cart & WhatsApp Order Modal -->
     <div class="modal-overlay" id="cartModalOverlay">
         <div class="cart-modal">
             <div class="modal-header">
@@ -497,7 +488,7 @@
     </footer>
 
     <script>
-        const WHATSAPP_NUMBER = "919808080686"; // Shake Villa WhatsApp Number
+        const WHATSAPP_NUMBER = "919808080686";
         const MIN_ORDER_AMOUNT = 300;
 
         const imgUrls = {
@@ -510,9 +501,7 @@
             pizza: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80",
             chickenPizza: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80",
             combo: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=400&q=80",
-            mocktail: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=400&q=80",
-            coffee: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80",
-            shake: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80"
+            coffee: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80"
         };
 
         const menuData = [
@@ -568,7 +557,7 @@
             { cat: "Combo Offers", name: "VEG. COMBO OFFER", desc: "Aalo Tikki Burger + French Fries + Mocktail", variants: [{ label: "Combo", price: 149 }], img: imgUrls.combo },
             { cat: "Combo Offers", name: "CHICKEN COMBO", desc: "Chicken Crispy Burger + Chicken Popcorn + Mocktail", variants: [{ label: "Combo", price: 199 }], img: imgUrls.combo },
 
-                                  // MOCKTAILS (70/90) - Unique Photos
+            // MOCKTAILS (70/90)
             { cat: "Mocktail", name: "OCEAN BLUE", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=400&q=80" },
             { cat: "Mocktail", name: "MOJITO MINT", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&q=80" },
             { cat: "Mocktail", name: "GREEN APPLE", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" },
@@ -588,7 +577,7 @@
             { cat: "Mocktail", name: "CHILLI GUAVA", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" },
             { cat: "Mocktail", name: "CUCUMBER MASALA", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1536935338788-846bb9981813?w=400&q=80" },
 
-            // MOCKTAILS (90/110) - Unique Photos
+            // MOCKTAILS (90/110)
             { cat: "Mocktail", name: "DOUBLE APPLE", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" },
             { cat: "Mocktail", name: "WATER+MELON", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1587223962930-cb7f31384c19?w=400&q=80" },
             { cat: "Mocktail", name: "MOJITO MINT (PREMIUM)", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=400&q=80" },
@@ -613,7 +602,7 @@
             { cat: "Coffee", name: "HAZELNUT", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: imgUrls.coffee },
             { cat: "Coffee", name: "BROWNIE", variants: [{ label: "S", price: 120 }, { label: "L", price: 140 }], img: imgUrls.coffee },
 
-                        // THICK SHAKE (70/90) - Unique Photos
+            // THICK SHAKE (70/90)
             { cat: "Thick Shake", name: "BUTTER SCOTCH", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80" },
             { cat: "Thick Shake", name: "BLUEBERRY", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&q=80" },
             { cat: "Thick Shake", name: "STRAWBERRY", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=400&q=80" },
@@ -638,7 +627,7 @@
             { cat: "Thick Shake", name: "RASMALAI", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1568901839119-631418a3910d?w=400&q=80" },
             { cat: "Thick Shake", name: "DUBBLE CHOCOLATE", variants: [{ label: "S", price: 70 }, { label: "L", price: 90 }], img: "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=400&q=80" },
 
-            // THICK SHAKE (90/110) - Unique Photos
+            // THICK SHAKE (90/110)
             { cat: "Thick Shake", name: "DASHERI AAM", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=400&q=80" },
             { cat: "Thick Shake", name: "CRUSH BLUEBERRY", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&q=80" },
             { cat: "Thick Shake", name: "CARAMEL SALTED", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80" },
@@ -649,7 +638,7 @@
             { cat: "Thick Shake", name: "ROSE FALUDA DRIZZLE", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=400&q=80" },
             { cat: "Thick Shake", name: "MASALA BADAM", variants: [{ label: "S", price: 90 }, { label: "L", price: 110 }], img: "https://images.unsplash.com/photo-1568901839119-631418a3910d?w=400&q=80" },
 
-            // THICK SHAKE (Premium) - Unique Photos
+            // THICK SHAKE (Premium)
             { cat: "Thick Shake", name: "DRY CHOCO BROWNIE", variants: [{ label: "S", price: 100 }, { label: "L", price: 120 }], img: "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=400&q=80" },
             { cat: "Thick Shake", name: "PEANUT NUTELLA BROWNIE", variants: [{ label: "S", price: 100 }, { label: "L", price: 120 }], img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80" },
             { cat: "Thick Shake", name: "REDVELVET CHEESE", variants: [{ label: "S", price: 140 }, { label: "L", price: 120 }], img: "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=400&q=80" },
@@ -658,7 +647,8 @@
             { cat: "Thick Shake", name: "CHOCOLATE BROWNIE", variants: [{ label: "S", price: 140 }, { label: "L", price: 120 }], img: "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=400&q=80" },
             { cat: "Thick Shake", name: "MUNG FALI BROWNIE", variants: [{ label: "S", price: 140 }, { label: "L", price: 120 }], img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80" },
             { cat: "Thick Shake", name: "COOKIE CARAMEL BROWNIE", variants: [{ label: "S", price: 150 }, { label: "L", price: 170 }], img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80" },
-            { cat: "Thick Shake", name: "SHAKEVILLA PREMIUM", variants: [{ label: "S", price: 160 }, { label: "L", price: 180 }], img: "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=400&q=80" ];
+            { cat: "Thick Shake", name: "SHAKEVILLA PREMIUM", variants: [{ label: "S", price: 160 }, { label: "L", price: 180 }], img: "https://images.unsplash.com/photo-1577805947697-89e18249d767?w=400&q=80" }
+        ];
 
         let cart = {};
         let currentCategory = "all";
